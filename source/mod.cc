@@ -1449,7 +1449,23 @@ namespace mod {
         return evtmgr::evtEntryType(new_savefile_start_evt, 0, 0, 0);
     }
 
+    /*void itemBlkGiveContainingItem_Patch(itemdrv::ItemEntry * item) {
+        asm("mr 3, 31"); // Move item from r31 to param 1
+        if (item->type < 65) { // Is an instant-use item
+            item->action = 3;           // Action -> ITEM_ACTION_BLK_ITEM_MOVE
+            item->actionState = 0;      // Action State reset
+            item->moveSpeed.y = 300.0f; // Set Y speed since that's the instruction we overwrite
+        } else { // Use items, cards, etc.
+            item->action = 5;           // Action -> ITEM_ACTION_ITEM_LEAP
+            item->actionState = 0;      // Action State reset
+            item->moveSpeedBounceDecay = 0.8f; // Standard speed decay on floor bounce
+            // Speed and angle are randomly determined by the state being initiated
+        }  
+        return;
+    }*/
+
     static void danOverwrite() {
+        // writeBranchLink(0x8007cfc0, 0x1F0, itemBlkGiveContainingItem_Patch);
         patch::hookFunction(dan::evt_dan_read_data, evt_dan_read_data_new);
         patch::hookFunction(seq_title::getNextDanMapname, getNextDanMapnameNew);
         writeBranchLink(mapdrv::mapLoad, 0x3B8, loadNewDanTex);
@@ -1732,6 +1748,7 @@ namespace mod {
     }
 
     // Based heavily on npcHitboxDisp & its gxsub function calls
+    // Come back to this one day, maybe try and make it actually work
     /*void TokiWoTomare_Test() {
         wii::mtx::Mtx34 mtxPos, mtxScl;
         wii::gx::GXColor color = {255, 255, 255, 255};
@@ -1750,7 +1767,7 @@ namespace mod {
         wii::gx::GXSetColorUpdate(1);
         wii::gx::GXSetTevColorIn(0, 0, 0, 0, 15);
         wii::gx::GXSetTevAlphaIn(0, 7, 7, 7, 0);
-        
+
         // End
         wii::gx::GXSetZCompLoc(0);
         wii::gx::GXSetAlphaCompare(6, 128, 1, 0, 0);
@@ -6034,10 +6051,6 @@ namespace mod {
     USER_FUNC(evt_npc::evt_npc_set_property, PTR("jimbo"), 9, PTR(fwd_jimbo_speech))
     USER_FUNC(evt_npc::evt_npc_add_flip_part, PTR("jimbo"))
     USER_FUNC(evt_npc::evt_npc_set_scale, PTR("jimbo"), FLOAT(1.1287), FLOAT(1.1287), FLOAT(1.1287))
-    // test
-    /*INLINE_EVT()
-    USER_FUNC(TokiTest)
-    END_INLINE()*/
     RETURN_FROM_CALL()
 
     EVT_BEGIN(global_operations_non_dan)

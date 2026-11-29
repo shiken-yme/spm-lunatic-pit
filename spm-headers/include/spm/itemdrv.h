@@ -16,6 +16,7 @@ USING(spm::evtmgr::EvtScriptCode)
 USING(spm::evtmgr::EvtVar)
 USING(spm::filemgr::FileEntry)
 USING(spm::icondrv::IconEntry)
+USING(wii::mtx::Vec2)
 USING(wii::mtx::Vec3)
 
 #define ITEM_NAME_MAX 12
@@ -27,12 +28,27 @@ typedef struct
 /* 0x10 */ s16 type;
 /* 0x12 */ s16 behaviour;
 /* 0x14 */ Vec3 position;
-/* 0x20 */ u8 unknown_0x20[0x24 - 0x20];
+/* 0x20 */ f32 scale;
 /* 0x24 */ IconEntry * icon;
 /* 0x28 */ s32 animPoseId;
 /* 0x2C */ EvtVar switchNumber;
 /* 0x30 */ EvtScriptCode * pickupScript;
-/* 0x34 */ u8 unknown_0x34[0x88 - 0x34];
+/* 0x34 */ s16 action;
+/* 0x36 */ s16 actionState;
+/* 0x38 */ f32 spawnBlkYPos;
+/* 0x3C */ f32 moveAngle;
+/* 0x40 */ f32 moveAngle2;
+/* 0x44 */ Vec2 moveSpeed;
+/* 0x4C */ f32 moveSpeedBounceDecay;
+/* 0x50 */ u64 time_0x50;
+/* 0x58 */ u64 time_0x58;
+/* 0x60 */ u64 time_0x60;
+/* 0x68 */ u64 time_0x68;
+/* 0x70 */ u64 perishTimer;
+/* 0x78 */ Unk unknown_0x78;
+/* 0x7C */ u32 flagsBackup;
+/* 0x80 */ s32 coinSwId;
+/* 0x84 */ u8 numLeapSfxPlayed;
 } ItemEntry;
 SIZE_ASSERT(ItemEntry, 0x88)
 
