@@ -163,7 +163,7 @@ namespace mod {
 
     void voucherDisplay(f32 offset) {
         f32 y = 47.0f;
-        if ((swdrv::swByteGet(1) % 10) == 0)
+        if ((lpGetFloorNum() % 10) == 0)
             y += 25.0f;
         f32 x = 345.0f + offset;
         wii::mtx::Mtx34 mtxPos, mtxRot, mtxScale;
@@ -186,7 +186,7 @@ namespace mod {
 
     void chestKeyDisplay(f32 offset) {
         f32 y = 95.0f + offset;
-        if ((swdrv::swByteGet(1) % 10) == 0)
+        if ((lpGetFloorNum() % 10) == 0)
             y += 25.0f;
         f32 x = 335.0f;
         wii::mtx::Mtx34 mtxPos, mtxScale;

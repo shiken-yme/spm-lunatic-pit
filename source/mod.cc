@@ -315,11 +315,11 @@ namespace mod {
             // handle enemy damage reduction
             s32 dmg = marioCalcDamageToEnemy(damageType, tribeId);
             s32 paramitaTimer = swdrv::swByteGet(1610);
-            s32 floor = swdrv::swByteGet(1);
+            s32 floor = lpGetFloorNum();
             if (paramitaTimer > 20) {
-                if (floor < 150) {
+                if (floor < 50) {
                     dmg = (dmg * 2);
-                } else if (floor < 175) {
+                } else if (floor < 75) {
                     dmg = (dmg * 3);
                 } else {
                     dmg = (dmg * 4);
@@ -377,10 +377,10 @@ namespace mod {
             // Vulnerability Hex
             s32 curse = swdrv::swByteGet(1601);
             if (curse == CurseId::MERLUNA_HEX) {
-                s32 floor = swdrv::swByteGet(1);
+                s32 floor = lpGetFloorNum();
                 if (floor < 49) {
                     damage = damage + 1;
-                } else if (floor < 174) {
+                } else if (floor < 74) {
                     damage = damage + 2;
                 } else {
                     damage = damage + 3;
@@ -909,29 +909,17 @@ namespace mod {
         mapdrv::MapEntry * mapEntry = &mapWork->entries[0];    // The MapEntry for current map
         s32 seq = seqdrv::seqGetSeq();
         if (msl::string::strstr(loadMap, "dan") != nullptr && msl::string::strstr(loadMap, "dan_70") == nullptr && seq != 4 && seq != 1) {
-            s32 currentFloor = swdrv::swByteGet(1);
-            bool overwriteMap = false;
+            s32 currentFloor = lpGetFloorNum();
             s32 danTexNum = -1;
-            if (currentFloor >= 189 && msl::string::strstr(loadMap, "dan_44") != nullptr) {
+            if (currentFloor >= 89 && msl::string::strstr(loadMap, "dan_44") != nullptr) {
                 danTexNum = 1;
-                overwriteMap = true;
-            } else if (currentFloor >= 179 && msl::string::strstr(loadMap, "dan_44") != nullptr) {
+            } else if (currentFloor >= 79 && msl::string::strstr(loadMap, "dan_44") != nullptr) {
                 danTexNum = 0;
-                overwriteMap = true;
-            } else if (currentFloor >= 188 && currentFloor <= 190 && msl::string::strstr(loadMap, "dan_64") != nullptr) {
+            } else if (currentFloor >= 88 && currentFloor <= 90 && msl::string::strstr(loadMap, "dan_64") != nullptr) {
                 danTexNum = 2;
-                overwriteMap = true;
             }
-            if (overwriteMap) {
-                wii::tpl::TPLHeader * bossRoomTpl = allocTPL(danTexMapNames[danTexNum], "map", memory::HEAP_MAP, true);
-                /*const char *danTexMapName = danTexMapNames[danTexNum];
-                filemgr::FileEntry *bossRoomFile = filemgr::fileAllocf(0, "%s/map/%s.tpl", dvdRoot, danTexMapName);
-                s32 tplSize = bossRoomFile->length;
-                wii::tpl::TPLHeader *bossRoomTpl = (wii::tpl::TPLHeader *)memory::__memAlloc(memory::Heap::HEAP_MAP,
-                tplSize); msl::string::memcpy(bossRoomTpl, bossRoomFile->sp->data, tplSize);
-                filemgr::fileFree(bossRoomFile);
-                wii::tpl::TPLBind(bossRoomTpl); // Initializes custom TPL in memory*/
-                mapEntry->tpl = bossRoomTpl; // Replaces normal tpl for map with the boss room TPL
+            if (danTexNum > -1) {
+                mapEntry->tpl = allocTPL(danTexMapNames[danTexNum], "map", memory::HEAP_MAP, true);; // Replaces normal tpl for map with the boss room TPL
             } else {
                 wii::tpl::TPLBind(mapEntry->tpl);
             }
@@ -956,30 +944,19 @@ namespace mod {
             return "dan_24"; // Ch4
             break;
         case 49:
+            return "dan_61"; // Ch5
+            break;
         case 59:
-        case 69:
-        case 79:
-        case 89:
-        case 99:
-        case 109:
-        case 119:
-        case 129:
-        case 139:
-        case 149:
-            return "dan_61"; // Ch5, almost all of these are failsafes
-        case 159:
             return "dan_62"; // Ch6
             break;
-        case 169:
+        case 69:
             return "dan_63"; // Ch7
             break;
-        case 179:
-            return "dan_64"; // Ch8
+        case 79:
+        case 89:
+            return "dan_64"; // Ch8, texture replaced dynamically when floor is 89
             break;
-        case 189:
-            return "dan_64"; // Also Ch8, texture replaced dynamically
-            break;
-        case 199:
+        case 99:
             return "dan_70"; // Shadoo
             break;
         // Enemy rooms
@@ -993,14 +970,21 @@ namespace mod {
                 return "dan_03";
             else if ((dungeonNo >= 30) && (dungeonNo <= 39))
                 return "dan_04";
-            else if ((dungeonNo >= 40) && (dungeonNo <= 149))
+            else if ((dungeonNo >= 40) && (dungeonNo <= 49))
                 return "dan_41";
-            else if ((dungeonNo >= 150) && (dungeonNo <= 159))
+            else if ((dungeonNo >= 50) && (dungeonNo <= 59))
                 return "dan_42";
-            else if ((dungeonNo >= 160) && (dungeonNo <= 169))
+            else if ((dungeonNo >= 60) && (dungeonNo <= 69))
                 return "dan_43";
-            else if ((dungeonNo >= 170) && (dungeonNo <= 199)) // 71-79 are White Pure Heart, 81-89 are Bleck/Tippi, 91-99 are Shadoo Blank
+            else if ((dungeonNo >= 70) && (dungeonNo <= 99)) // 71-79 are White Pure Heart, 81-89 are Bleck/Tippi, 91-99 are Shadoo Blank
                 return "dan_44";
+        }
+        // Last Word
+        if (dungeonNo == 100) {
+            return "dan_30";
+        }
+        if (dungeonNo > 100 && dungeonNo < 200) {
+            return "dan_01"; // Fallback, textures dynamically replaced based on exact floor num
         }
         return nullptr;
     }
@@ -2701,11 +2685,11 @@ namespace mod {
         (void)firstRun;
         (void)evtEntry;
         Lunatic->Mover.moverRNG = system::rand() % 1000;
-        s32 floor = swdrv::swByteGet(1);
+        s32 floor = lpGetFloorNum();
         bool blockMovers = swdrv::swGet(1610);
         if (blockMovers || floor < 19)
             Lunatic->Mover.moverRNG = clamp(Lunatic->Mover.moverRNG + 15, 15, 1000);
-        if ((floor >= 43 && floor <= 148) || floor > 194 || Lunatic->Luna.disorder > DISORDER_NULL)
+        if (floor > 94 || Lunatic->Luna.disorder > DISORDER_NULL)
             Lunatic->Mover.moverRNG = 999;
         if (DebugMode && (wpadmgr::wpadGetButtonsHeld(0) & (WPAD_BTN_1 | WPAD_BTN_2)) == (WPAD_BTN_1 | WPAD_BTN_2))
             Lunatic->Mover.moverRNG = 2;
@@ -2858,7 +2842,7 @@ namespace mod {
     s32 spectreFloor(evtmgr::EvtEntry * evtEntry, bool firstRun) {
         evtmgr::EvtVar * args = (evtmgr::EvtVar *)evtEntry->pCurData;
         double hp = evtmgr_cmd::evtGetValue(evtEntry, args[0]);
-        s32 floor = swdrv::swByteGet(1);
+        s32 floor = lpGetFloorNum();
         s32 hpReturn = 0;
         if (hp <= 1) {
             hpReturn = 0;
@@ -2920,8 +2904,8 @@ namespace mod {
     EVT_DECLARE_USER_FUNC(generate_mover_prices, 3)
 
     s32 mover_down_2(evtmgr::EvtEntry * evtEntry, bool firstRun) {
-        s32 floor = swdrv::swByteGet(1);
-        floor = floor + 1;
+        s32 floor = lpGetFloorNum();
+        floor += 1;
         swdrv::swByteSet(1, floor);
         const char * destMap = getNextDanMapnameNew(floor);
         evtmgr::EvtVar * args = (evtmgr::EvtVar *)evtEntry->pCurData;
@@ -2931,12 +2915,12 @@ namespace mod {
     EVT_DECLARE_USER_FUNC(mover_down_2, 1)
 
     s32 mover_down_5(evtmgr::EvtEntry * evtEntry, bool firstRun) {
-        s32 floor = swdrv::swByteGet(1);
+        s32 floor = lpGetFloorNum();
         if (DebugMode) {
             if ((wpadmgr::wpadGetButtonsHeld(0) & (WPAD_BTN_1 | WPAD_BTN_2)) == (WPAD_BTN_1 | WPAD_BTN_2)) {
                 floor += 8;
             } else if ((wpadmgr::wpadGetButtonsHeld(0) & WPAD_BTN_A) != 0) {
-                floor += 198;
+                floor = 99;
             } else
                 floor += 4;
         } else
@@ -5543,7 +5527,7 @@ namespace mod {
         s32 moverWeight = 25;
         s32 gabbiWeight = 200;
         s32 mitchWeight = 200;
-        if (swdrv::swGet(1610) == true || swdrv::swByteGet(1) >= 179) // Movers disabled OR on floor 80/90
+        if (swdrv::swGet(1610) == true || lpGetFloorNum() >= 79) // Movers disabled OR on floor 80/90
             moverWeight = 0;
         s32 nothingWeight = 999 - (moverWeight + gabbiWeight + mitchWeight);
         rand = system::irand(999);

@@ -421,9 +421,8 @@ namespace mod {
     s32 DepravityAction(evtmgr::EvtEntry * evtEntry, bool firstRun) {
         (void)firstRun;
         (void)evtEntry;
-        s32 currentFloor = swdrv::swByteGet(1);
         if (DepravityCheckActive() == true) {
-            DanGen_Enemies(currentFloor, true);
+            DanGen_Enemies(lpGetFloorNum(), true);
             DanGen_Enemies_Apply();
         }
         return 2;
@@ -788,7 +787,7 @@ namespace mod {
         }
         // Roll through each difficulty to decide whether or not to set a disorder
         s32 compare;
-        s32 currentFloor = swdrv::swByteGet(1);
+        s32 currentFloor = lpGetFloorNum();
         s32 forcedDisorder = -1;
         switch (difficulty) {
         case 0:
@@ -804,7 +803,7 @@ namespace mod {
             compare = 350;
             break;
         }
-        if (difficulty == 2 && currentFloor >= 189) {
+        if (difficulty == 2 && currentFloor >= 89) {
             forcedDisorder = DISORDER_WHITE;
             compare = 350;
             if ((currentFloor % 10) == 3)

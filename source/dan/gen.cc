@@ -1162,7 +1162,7 @@ namespace mod {
             rarity = DanGen_GetChestRarity(rarity, onRoomLoad);
         } while ((!onRoomLoad && rarity == Lunatic->RFC.chestRarity) || (vState == V_ACTIVE && (rarity == Lunatic->RFC.chestRarity || rarity == 0)));
         // First rest floor should start with a common or uncommon chest
-        if (onRoomLoad && swdrv::swByteGet(1) == 10) {
+        if (onRoomLoad && lpGetFloorNum() == 10) {
             rarity = 0;
             odds = system::rand() % 100;
             if (odds < 40)
@@ -2647,7 +2647,7 @@ namespace mod {
         swdrv::swClear(1669);
 
         s32 i = 0;
-        s32 currentFloor = swdrv::swByteGet(1);
+        s32 currentFloor = lpGetFloorNum();
         s32 shadooEntries = swdrv::swByteGet(24);
 
         // Global room generation RNG value (1-100, 5 decimal places)
@@ -2664,11 +2664,6 @@ namespace mod {
         divisor = 100000;
         double buttocks = (system::rand() % 10) / divisor;
         boobies = (thighs + ass + booty + butt + bottom + buttocks);
-
-        // Check if room 49, then shove you into Flopside Pit (Doesn't really update until Floor 50)
-        if (currentFloor == 48) {
-            swdrv::swByteSet(1, 148);
-        }
 
         // Ensure Shadoo is fought on first room entry
         if (shadooEntries == 0) {
@@ -2777,8 +2772,7 @@ namespace mod {
         // Get dungeon and enemy index
         evtmgr::EvtScriptCode * args = entry->pCurData;
         s32 enemyTribex = evtmgr_cmd::evtGetValue(entry, args[1]);
-        s32 currentFloor = swdrv::swByteGet(1);
-        dan::DanDungeon * dungeon = dan::dan_wp->dungeons + currentFloor;
+        dan::DanDungeon * dungeon = dan::dan_wp->dungeons + lpGetFloorNum();
 
         if ((enemyTribex < 0) || (enemyTribex >= 16)) {
             // Return 0 for invalid enemies

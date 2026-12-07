@@ -135,9 +135,7 @@ namespace mod {
         Lunatic->Luna.DW.intplProgress = 0;
         Lunatic->Luna.DW.intplProgressMax = 0;
         // Roll for Disorders, else decrement floorsRem
-        s32 currentFloor = swdrv::swByteGet(1);
-        s32 currentFloorLastDigit = currentFloor % 10;
-        if (Lunatic->Luna.disorder == DISORDER_NULL && Lunatic->Luna.DW.floorsRem == 0 && currentFloorLastDigit < 4) {
+        if (Lunatic->Luna.disorder == DISORDER_NULL && Lunatic->Luna.DW.floorsRem == 0 && (lpGetFloorNum() % 10) < 4) {
             s32 difficulty = lpGetDifficulty();
             DecideDisorder(Lunatic->Mover.moverRNG, difficulty);
         } else if (Lunatic->Luna.DW.floorsRem > 0)
@@ -223,7 +221,7 @@ namespace mod {
         npcdrv::NPCEntry * npc = npcdrv::npcNameToPtr_NoAssert((const char *)evtmgr_cmd::evtGetValue(evtEntry, args[0]));
         s32 sup = system::rand() % 100;
         s32 stellarDiff = 0, remOdds = 0;
-        s32 currentFloor = swdrv::swByteGet(1);
+        s32 currentFloor = lpGetFloorNum();
         // Nerf all random item drops
         s32 difficulty = lpGetDifficulty();
         if (npc->dropItemId != ITEM_ID_KEY_DAN_KEY || npc->dropItemId != ITEM_ID_KEY_MAC_KEY_00) {
@@ -263,14 +261,14 @@ namespace mod {
         */
         sup = system::rand() % 100;
         if (sup < (difficulty * 4)) {
-            if ((s32)npc != 0 && npc->templateKouraKickScript == 0 && currentFloor > 149 && npc->tribeId != NPC_SHLORP && npc->tribeId != NPC_SHLURP) {
+            if ((s32)npc != 0 && npc->templateKouraKickScript == 0 && currentFloor > 49 && npc->tribeId != NPC_SHLORP && npc->tribeId != NPC_SHLURP) {
                 npcMakeHolo(npc);
                 danAssignSpecialEnemyItem(npc, (s32)msl::math::sqrt((f32)npc->maxHp), 0);
                 evtmgr_cmd::evtSetValue(evtEntry, args[1], 1);
             }
         } else {
             sup = system::rand() % 100;
-            if (sup < 4 && currentFloor > 174 && difficulty >= 2 && npc->tribeId != NPC_BOO && npc->tribeId != NPC_DARK_BOO && npc->tribeId != NPC_DARK_DARK_BOO) {
+            if (sup < 4 && currentFloor > 74 && difficulty >= 2 && npc->tribeId != NPC_BOO && npc->tribeId != NPC_DARK_BOO && npc->tribeId != NPC_DARK_DARK_BOO) {
                 npcMakeNegative(npc);
                 danAssignSpecialEnemyItem(npc, npc->maxHp * 3, 3);
                 evtmgr_cmd::evtSetValue(evtEntry, args[1], 2);
@@ -284,7 +282,7 @@ namespace mod {
     s32 evt_dan_distribute_keys(evtmgr::EvtEntry * entry, bool isFirstCall) {
         (void)isFirstCall;
         (void)entry;
-        s32 i = 0, n = 0, j = 0, k = 0, currentFloor = swdrv::swByteGet(1), phase = 0, enemiesInCycle = 0, difficulty = lpGetDifficulty();
+        s32 i = 0, n = 0, j = 0, k = 0, currentFloor = lpGetFloorNum(), phase = 0, enemiesInCycle = 0, difficulty = lpGetDifficulty();
         bool assign = false, randomKeyAssigned = false;
         npcdrv::NPCWork * npcWp = npcdrv::npcGetWorkPtr();
         NPCEntry * curNpc = npcWp->entries;

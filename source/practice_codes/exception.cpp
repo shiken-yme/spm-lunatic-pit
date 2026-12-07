@@ -1,4 +1,5 @@
 #include <common.h>
+#include <lp_common.h>
 #include <lunatic/localize.h>
 #include <msl/string.h>
 #include <rewrite.h>
@@ -61,7 +62,7 @@ namespace mod {
                                      "Oops! The game crashed...      " MOD_VERSION " on %s Revision %d",
                                      getGameRegion(), getGameRevision());
         if (msl::string::strstr(spm::spmario::gp->mapName, "dan") != nullptr) {
-            u8 floor = (spm::swdrv::swByteGet(1) - 1);
+            u8 floor = (lpGetFloorNum() - 1);
             FloorData * Data = &Lunatic->Floor[floor];
             if (floor % 10 != 9)
                 spm::romfont::romFontPrintGX(TEXT_LEFT, TITLE_Y - LINE_HEIGHT, scale, &titleColour,

@@ -190,25 +190,22 @@ namespace mod {
         return;
     }
 
+    s32 lpGetFloorNum() {
+        return swdrv::swByteGet(1);
+    }
+
     s32 lpGetDanLv() {
-        s32 floor = swdrv::swByteGet(1), lv;
+        s32 floor = lpGetFloorNum(), lv;
         if (floor < 25) {
             lv = 1;
-        } else if (floor < 150) {
+        } else if (floor < 50) {
             lv = 2;
-        } else if (floor < 175) {
+        } else if (floor < 75) {
             lv = 3;
         } else {
             lv = 4;
         }
         return lv;
-    }
-
-    s32 lpGetFloorNum() {
-        s32 floor = swdrv::swByteGet(1);
-        if (floor >= 100)
-            floor -= 100;
-        return floor;
     }
 
     s32 lpGetDifficulty() {
