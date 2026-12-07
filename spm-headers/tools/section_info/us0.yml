@@ -1,0 +1,107 @@
+- name: main.dol
+  module_id: 0
+  sections:
+  - offset: 0x100
+    address: 0x80004000
+    length: 0x24e0
+  - offset: 0x25e0
+    address: 0x8001d9a0
+    length: 0x2fb7e0
+  - offset: 0x2fddc0
+    address: 0x800064e0
+    length: 0x95a0
+  - offset: 0x307360
+    address: 0x8000fa80
+    length: 0xdf20
+  - offset: 0x315280
+    address: 0x80319180
+    length: 0x60
+  - offset: 0x3152e0
+    address: 0x803191e0
+    length: 0x20
+  - offset: 0x315300
+    address: 0x80319200
+    length: 0x9d4c0
+  - offset: 0x3b27c0
+    address: 0x803b66c0
+    length: 0x1105c0
+  - offset: 0x4c2d80
+    address: 0x8056cf20
+    length: 0x880
+  - offset: 0x4c3600
+    address: 0x8056e280
+    length: 0x8480
+  - offset: 0x0
+    address: 0x804c6c80
+    length: 0xa62a0
+  - offset: 0x0
+    address: 0x8056d7a0
+    length: 0xae0
+  - offset: 0x0
+    address: 0x80000000
+    length: 0x3200
+- name: relF.rel
+  module_id: 1
+  sections:
+  - offset: 0x0
+    length: 0x0
+    executable: false
+  - offset: 0xdc
+    length: 0x63d2c
+    executable: true
+    address: 0x80c1691c
+  - offset: 0x63e08
+    length: 0x4
+    executable: false
+    address: 0x80c7a648
+  - offset: 0x63e0c
+    length: 0xc
+    executable: false
+    address: 0x80c7a64c
+  - offset: 0x63e18
+    length: 0x4b4cc
+    executable: false
+    address: 0x80c7a658
+  - offset: 0xaf300
+    length: 0x16ac10
+    executable: false
+    address: 0x80cc5b40
+  - offset: 0x0
+    length: 0xebc
+    executable: false
+    address: 0x80f32640
+  - offset: 0x0
+    length: 0x0
+    executable: false
+  - offset: 0x0
+    length: 0x0
+    executable: false
+  - offset: 0x0
+    length: 0x0
+    executable: false
+  - offset: 0x0
+    length: 0x0
+    executable: false
+  - offset: 0x0
+    length: 0x0
+    executable: false
+  - offset: 0x0
+    length: 0x0
+    executable: false
+  - offset: 0x0
+    length: 0x0
+    executable: false
+  - offset: 0x0
+    length: 0x0
+    executable: false
+  - offset: 0x0
+    length: 0x0
+    executable: false
+  - offset: 0x0
+    length: 0x0
+    executable: false
+  - offset: 0x0
+    length: 0x0
+    executable: false
+  base_address: 0x80c16840
+  bss_address: 0x80f334fc

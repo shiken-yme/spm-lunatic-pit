@@ -1,0 +1,12 @@
+; DO NOT EDIT (unless you know what you are doing)
+;
+; This subdirectory is a git "subrepo", and this file is maintained by the
+; git-subrepo command. See https://github.com/ingydotnet/git-subrepo#readme
+;
+[subrepo]
+	remote = https://github.com/SeekyCt/spm-headers
+	branch = master
+	commit = f1b70929b399d332b0ef1d9d8d779d7f81a51afc
+	parent = f9afdca85fc7d39fb718824618c65315ef8e72f3
+	method = merge
+	cmdver = 0.4.9
