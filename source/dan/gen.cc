@@ -2821,7 +2821,7 @@ namespace mod {
                     if (((curTemplate->unknown_0x8 & 1) == 0) && (curTemplate->tribeId == tribeId))
                         break;
                 }
-                assertf(i < NPCTEMPLATE_MAX, "みつかりませんでした[%d]", tribeId);
+                SPM_ASSERT(i < NPCTEMPLATE_MAX, "みつかりませんでした[%d]", tribeId);
 
                 // Return template id and num
                 evtmgr_cmd::evtSetValue(entry, args[2], i);

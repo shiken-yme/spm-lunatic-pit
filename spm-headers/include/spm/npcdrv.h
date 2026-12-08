@@ -612,24 +612,24 @@ typedef struct _NPCEntry
 /* 0x2F0 */ u8 unknown_0x2f0[0x2f8 - 0x2f0];
 /* 0x2F8 */ NPCMoveMode moveMode;
 /* 0x2FC */ u8 unknown_0x2fc[0x348 - 0x2fc];
-/* 0x348 */ EvtScriptCode * templateinitScript; // initScript from spawning SetupEnemyTemplate
+/* 0x348 */ EvtScriptCode * templateInitScript; // initScript from spawning SetupEnemyTemplate
                                                 // (unknown for non-templated NPCs)
 /* 0x34C */ u8 unknown_0x34c[0x360 - 0x34c];
-/* 0x360 */ EvtScriptCode * templatemoveScript; // moveScript from spawning SetupEnemyTemplate4
+/* 0x360 */ EvtScriptCode * templateMoveScript; // moveScript from spawning SetupEnemyTemplate4
                                                 // (unknown for non-templated NPCs)
-/* 0x364 */ EvtScriptCode * templateonHitScript; // onHitScript from spawning SetupEnemyTemplate4
+/* 0x364 */ EvtScriptCode * templateOnHitScript; // onHitScript from spawning SetupEnemyTemplate4
                                                 // (unknown for non-templated NPCs)
-/* 0x368 */ EvtScriptCode * templatepickupScript; // pickupScript from spawning SetupEnemyTemplate4
+/* 0x368 */ EvtScriptCode * templatePickupScript; // pickupScript from spawning SetupEnemyTemplate4
                                                 // (unknown for non-templated NPCs)
-/* 0x36C */ EvtScriptCode * templatethrowScript; // throwScript from spawning SetupEnemyTemplate4
+/* 0x36C */ EvtScriptCode * templateThrowScript; // throwScript from spawning SetupEnemyTemplate4
                                                 // (unknown for non-templated NPCs)
-/* 0x370 */ EvtScriptCode * templatekouraKickScript; // kouraKickScript from spawning SetupEnemyTemplate4
+/* 0x370 */ EvtScriptCode * templateKouraKickScript; // kouraKickScript from spawning SetupEnemyTemplate4
                                                 // (unknown for non-templated NPCs)
-/* 0x374 */ EvtScriptCode * templatedeathScript; // deathScript from spawning SetupEnemyTemplate4
+/* 0x374 */ EvtScriptCode * templateDeathScript; // deathScript from spawning SetupEnemyTemplate4
                                                 // (unknown for non-templated NPCs)
-/* 0x378 */ EvtScriptCode * templateatkScript; // atkScript from spawning SetupEnemyTemplate4
+/* 0x378 */ EvtScriptCode * templateAtkScript; // atkScript from spawning SetupEnemyTemplate4
                                                 // (unknown for non-templated NPCs)
-/* 0x37C */ EvtScriptCode * templatemiscScript; // miscScript from spawning SetupEnemyTemplate4
+/* 0x37C */ EvtScriptCode * templateMiscScript; // miscScript from spawning SetupEnemyTemplate4
                                                 // (unknown for non-templated NPCs)
 /* 0x380 */ u8 unknown_0x380[0x390 - 0x380];
 /* 0x390 */ s32 onSpawnEvtId; // id of the EvtEntry running a templated npc's onSpawn scripts

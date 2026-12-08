@@ -89,7 +89,7 @@ namespace mod::msgpatch
     {
         // msgpatchAddEntry adds an entry to the lowest possible empty slot.
         // In the event of duplicate entries, if allowed, the most recent (highest-numbered) slot takes priority in msgpatchSearch and msgpatchDelEntry.
-        assertf(newText != nullptr, "Msg ID\"%s\" provides a null pointer to newText", msgName);
+        SPM_ASSERT(newText != nullptr, "Msg ID\"%s\" provides a null pointer to newText", msgName);
         s32 i = 0;
         while (i < MSGPATCH_ENTRY_MAX)
         {
@@ -113,7 +113,7 @@ namespace mod::msgpatch
             }
             i += 1;
         }
-        assertf(i < MSGPATCH_ENTRY_MAX, "Limit of %d MsgPatchPtrs exceeded. You can change this in msgpatch.h", MSGPATCH_ENTRY_MAX);
+        SPM_ASSERT(i < MSGPATCH_ENTRY_MAX, "Limit of %d MsgPatchPtrs exceeded. You can change this in msgpatch.h", MSGPATCH_ENTRY_MAX);
         return;
     }
 

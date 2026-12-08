@@ -946,7 +946,7 @@ namespace mod {
     void rewrite_main() {
         // Enemy room init evt complete rewrite
         evtpatch::hookEvtReplace(dan::dan_enemy_room_init_evt, 1, dan_enemy_room_init_evt_new);
-        patch::hookFunction(npc_dimeen_l::npc_dimen_determine_move_pos, dimen_determine_move_pos_new);
+        patch::hookFunction(npc_dimeen_l::npc_dimeen_l_determine_move_pos, dimen_determine_move_pos_new);
         /*// Fracktail test
         evtpatch::hookEvt(0x80d44cc0, 4, fracktailTreeVisEvt_1);
         patch::hookFunction(npc_zunbaba::npcZunbabaHeadDispCb, fracktailTreeVisCb2);*/

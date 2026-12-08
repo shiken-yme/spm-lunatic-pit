@@ -14,6 +14,7 @@ USING(wii::mtx::Mtx34)
 USING(wii::mtx::Vec3)
 USING(wii::gx::GXColor)
 USING(spm::filemgr::FileEntry)
+USING(spm::filemgr::FilemgrCallback)
 USING(spm::memory::SmartAllocation)
 
 typedef void (AnimPoseDisplayCb)(void * param, s32 animGroupIdx, s32 param_3);
@@ -248,7 +249,7 @@ UNKNOWN_FUNCTION(animPaperPoseDisp)
 UNKNOWN_FUNCTION(animPaperPoseDispSub)
 UNKNOWN_FUNCTION(animPoseDisp_MakeExtTexture)
 UNKNOWN_FUNCTION(animSetPaperTexMtx)
-u32 animGroupBaseAsync(const char * animPoseName, s32 param_2, void * readDoneCb);
+u32 animGroupBaseAsync(const char * animPoseName, s32 param_2, FilemgrCallback * readDoneCb);
 AnimPose * animPoseGetAnimPosePtr(s32 animPoseId);
 UNKNOWN_FUNCTION(animPoseGetAnimDataPtr)
 AnimPoseData * animPoseGetAnimBaseDataPtr(s32 id);

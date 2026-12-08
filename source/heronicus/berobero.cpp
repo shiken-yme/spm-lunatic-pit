@@ -80,7 +80,7 @@ namespace mod::bero {
             if (Dokans[i] == nullptr)
                 break;
         }
-        assertf(i < BERO_DOKAN_MAX, "Entry Overflow !! (%d > %d)", i, BERO_DOKAN_MAX);
+        SPM_ASSERT(i < BERO_DOKAN_MAX, "Entry Overflow !! (%d > %d)", i, BERO_DOKAN_MAX);
         Dokans[i] = (Dokan *)memory::__memAlloc(memory::HEAP_MAIN, sizeof(Dokan));
         msl::string::memcpy(Dokans[i], &dokan, sizeof(Dokan));
         return Dokans[i];
@@ -231,7 +231,7 @@ namespace mod::bero {
             msl::string::memcpy(&descs[wp->dokan_desc_num - numCustomDokans + i], &Dokans[dokanIdx[i]]->Desc, sizeof(DokanDesc));
             wii::os::OSReport("Dokan \"%s\" copied to DokanDescs with local idx %d, true Dokan idx %d.\n", Dokans[dokanIdx[i]]->Desc.name, i, dokanIdx[i]);
             // Has a destination map and loading zone and not DOKAN_INACTIVE
-            if (Dokans[dokanIdx[i]]->Desc.destMapName != nullptr && Dokans[dokanIdx[i]]->Desc.destBeroName != nullptr && (Dokans[dokanIdx[i]]->Desc.flags & 0x1) == 0) {
+            if (Dokans[dokanIdx[i]]->Desc.destMapName != nullptr && Dokans[dokanIdx[i]]->Desc.destDoorName != nullptr && (Dokans[dokanIdx[i]]->Desc.flags & 0x1) == 0) {
                 evtmgr::EvtEntry enableDokanEvt;
                 s32 lw[2] = {1, (s32)Dokans[dokanIdx[i]]->Desc.name};
                 enableDokanEvt.pCurData = lw;

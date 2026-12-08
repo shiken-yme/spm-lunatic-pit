@@ -67,7 +67,7 @@ namespace mod::tplpatch {
         if (TPLPatchIconTPLHeader == nullptr)
             return;
         else
-            assert(TPLPatchIconTPLHeader->version == 0x20af30, "TPLPatch: Icon TPL has been deallocated!");
+            SPM_ASSERT(TPLPatchIconTPLHeader->version == 0x20af30, "TPLPatch: Icon TPL has been deallocated!");
         return;
     }
 
@@ -87,7 +87,7 @@ namespace mod::tplpatch {
                                                        file = filemgr::fileAllocf(0, "./%s.tpl", TPLPatchIconTPLName);
                                                        memory::Heap heapId = memory::HEAP_MEM1_UNUSED;
                                                        u32 heapSize = ((u32)memory::memory_wp->heapEnd[heapId] - (u32)memory::memory_wp->heapStart[heapId]);
-                                                       assert(heapSize > file->length, "TPLPatch: Insufficient space in MEM1 unused heap.");
+                                                       SPM_ASSERT(heapSize > file->length, "TPLPatch: Insufficient space in MEM1 unused heap.");
                                                        wii::tpl::TPLHeader * tpl = (wii::tpl::TPLHeader *)memory::__memAlloc(heapId, file->length);
                                                        TPLPatchIconTPLHeader = tpl;
                                                        msl::string::memcpy((void *)tpl, file->sp->data, file->length);
@@ -157,7 +157,7 @@ namespace mod::tplpatch {
         } else
             idx = id % palette->imageCount;
         wii::tpl::ImageHeader * img = imgTbl[idx].image;
-        assertf(img != nullptr, "Attempted to pull an invalid image at index %d (imgTbl = %p)", idx, imgTbl);
+        SPM_ASSERT(img != nullptr, "Attempted to pull an invalid image at index %d (imgTbl = %p)", idx, imgTbl);
         wii::gx::GXInitTexObj(dest, img->data, img->width, img->height, img->format, img->wrapS, img->wrapT, (((u32)img->maxLOD - (u32)img->minLOD) | ((u32)img->minLOD - (u32)img->maxLOD)) >> 0x1f);
         img = imgTbl[idx].image;
         wii::gx::GXInitTexObjLOD(img->minLOD, img->maxLOD, img->LODBias, dest, img->minFilter, img->magFilter, 0, (u32)img->edgeLODEnable, 0);

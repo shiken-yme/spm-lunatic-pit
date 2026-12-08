@@ -16,11 +16,21 @@
 #define EVT_DEFINE_USER_FUNC(name) \
     s32 name(spm::evtmgr::EvtEntry * evt, bool isFirstCall)
 
-#define EVT_DECLARE(name) \
-    extern const spm::evtmgr::EvtScriptCode name[];
+#ifdef DECOMP
+    #define EVT_DECLARE(name) \
+        extern const spm::evtmgr::EvtScriptCode name[];
+#else
+    #define EVT_DECLARE(name) \
+        extern spm::evtmgr::EvtScriptCode name[];
+#endif
 
-#define EVT_BEGIN(name) \
-    const spm::evtmgr::EvtScriptCode name[] = {
+#ifdef DECOMP
+    #define EVT_BEGIN(name) \
+        const spm::evtmgr::EvtScriptCode name[] = {
+#else
+    #define EVT_BEGIN(name) \
+        spm::evtmgr::EvtScriptCode name[] = {
+#endif
 #define EVT_BEGIN_EDITABLE(name) \
     s32 name[] = {
 #define EVT_END() \
@@ -253,7 +263,7 @@
 
 #define CLAMP_INT(var, min, max) \
     EVT_HELPER_CMD(3, 74), EVT_HELPER_OP(var), EVT_HELPER_OP(min), \
-    EVT_HELPER_OP(max)
+    EVT_HELPER_OP(max),
 
 #define SET_USER_WRK(val) \
     EVT_HELPER_CMD(1, 75), EVT_HELPER_OP(val),

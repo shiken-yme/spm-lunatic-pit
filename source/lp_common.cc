@@ -96,7 +96,7 @@ namespace mod {
             heap = memory::HEAP_EFFECT;
             heapSize = ((u32)memory::memory_wp->heapEnd[heap] - (u32)memory::memory_wp->heapStart[heap]);
         }
-        assertf(file->length < heapSize, "Heap %d Overflow!! [%s] (0x%x > 0x%x)", heap, fileName, file->length, heapSize);
+        SPM_ASSERT(file->length < heapSize, "Heap %d Overflow!! [%s] (0x%x > 0x%x)", heap, fileName, file->length, heapSize);
         wii::tpl::TPLHeader * tpl = (wii::tpl::TPLHeader *)memory::__memAlloc(heap, file->length);
         msl::string::memcpy(tpl, file->sp->data, file->length);
         filemgr::fileFree(file);

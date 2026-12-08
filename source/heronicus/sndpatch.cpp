@@ -37,7 +37,7 @@ namespace mod::sndpatch
 
     void sndpatchAddBGMEntry(BgmEntry *entry)
     {
-        assert(spsnd_work.bgmCount < SNDPATCH_BGM_MAX, "Fix your shit or enlarge SNDPATCH_BGM_MAX in sndpatch.h lmao");
+        SPM_ASSERT(spsnd_work.bgmCount < SNDPATCH_BGM_MAX, "Fix your shit or enlarge SNDPATCH_BGM_MAX in sndpatch.h lmao");
         memcpy(&spsbgmlist[spsnd_work.bgmCount++], entry, sizeof(BgmEntry));
     }
 

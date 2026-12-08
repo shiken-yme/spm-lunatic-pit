@@ -197,7 +197,7 @@ namespace mod {
             if (VoucherGetPtr(i) == nullptr) // Not in use
                 break;
         }
-        assertf(i < VOUCHER_MAX, "Voucher limit of %d (VOUCHER_MAX) exceeded", VOUCHER_MAX);
+        SPM_ASSERT(i < VOUCHER_MAX, "Voucher limit of %d (VOUCHER_MAX) exceeded", VOUCHER_MAX);
         Lunatic->Voucher.Work[i] = (VoucherWork *)memory::__memAlloc(0, sizeof(VoucherWork));
         VoucherWork * Voucher = Lunatic->Voucher.Work[i];
         msl::string::memset(Voucher, 0, sizeof(VoucherWork));
@@ -216,7 +216,7 @@ namespace mod {
                     break;
             }
         }
-        assertf(Voucher != nullptr, "VoucherWork not found; itemId == %d", itemId);
+        SPM_ASSERT(Voucher != nullptr, "VoucherWork not found; itemId == %d", itemId);
         return Voucher;
     }
 

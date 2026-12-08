@@ -928,7 +928,7 @@ namespace mod {
         }
     }
 
-    static const char * getNextDanMapnameNew(s32 dungeonNo) {
+    static const char * getDanMapNameNew(s32 dungeonNo) {
         switch (dungeonNo) {
         // Rest Floors
         case 9:
@@ -1231,7 +1231,7 @@ namespace mod {
         Rewrite animGroupBaseAsync to utilize a failsafe instead of an assert
         If an entry is not in ag2tg, it will assume the texture name and model name are identical
     */
-    u32 animGroupBaseAsyncNew(const char * animPoseName, s32 param_2, void * readDoneCb) {
+    u32 animGroupBaseAsyncNew(const char * animPoseName, s32 param_2, filemgr::FilemgrCallback * readDoneCb) {
         char curAnim[32], targetAnim[32];
         u32 size = wii::cx::CXGetUncompressedSize(lz_embedded::ag2tg), i = -1;
         const char * ag2tg = (const char *)animdrv::animdrv_wp->ag2tg->data;
@@ -1374,7 +1374,7 @@ namespace mod {
         evtmgr::EvtVar * args = (evtmgr::EvtVar *)evtEntry->pCurData;
         s32 saveId = evtmgr_cmd::evtGetValue(evtEntry, args[0]);
         s32 len = msl::string::strlen(MOD_VERSION);
-        assertf(len <= 48, "MOD_VERSION is too long (%s) @ %d", MOD_VERSION, len);
+        SPM_ASSERT(len <= 48, "MOD_VERSION is too long (%s) @ %d", MOD_VERSION, len);
         if (saveId == -1)
             msl::string::strcpy((char *)&spmario::gp->gsw[2000], MOD_VERSION);
         else
@@ -1451,7 +1451,7 @@ namespace mod {
     static void danOverwrite() {
         // writeBranchLink(0x8007cfc0, 0x1F0, itemBlkGiveContainingItem_Patch);
         patch::hookFunction(dan::evt_dan_read_data, evt_dan_read_data_new);
-        patch::hookFunction(seq_title::getNextDanMapname, getNextDanMapnameNew);
+        patch::hookFunction(seq_title::getDanMapName, getDanMapNameNew);
         writeBranchLink(mapdrv::mapLoad, 0x3B8, loadNewDanTex);
         writeBranchLink(mot_damage::onHpEquals0, 0x68, lpOnDeath);
         writeBranchLink(seq_gameover::seq_gameOverMain, 0x10C, lpPostDeath);
@@ -2907,7 +2907,7 @@ namespace mod {
         s32 floor = lpGetFloorNum();
         floor += 1;
         swdrv::swByteSet(1, floor);
-        const char * destMap = getNextDanMapnameNew(floor);
+        const char * destMap = getDanMapNameNew(floor);
         evtmgr::EvtVar * args = (evtmgr::EvtVar *)evtEntry->pCurData;
         evtmgr_cmd::evtSetValue(evtEntry, args[0], (s32)destMap);
         return 2;
@@ -2926,7 +2926,7 @@ namespace mod {
         } else
             floor += 4;
         swdrv::swByteSet(1, floor);
-        const char * destMap = getNextDanMapnameNew(floor);
+        const char * destMap = getDanMapNameNew(floor);
         evtmgr::EvtVar * args = (evtmgr::EvtVar *)evtEntry->pCurData;
         evtmgr_cmd::evtSetValue(evtEntry, args[0], (s32)destMap);
         return 2;
