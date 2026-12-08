@@ -1576,7 +1576,7 @@ namespace mod {
     wii::gx::GXColor marioIfHeWerent = {255, 255, 255, 0};
 
     void hijackFullMarioColor(wii::gx::GXTexObj * texObj) {
-        wii::gx::GXSetTevColor(1, &Lunatic->Misc.marioFullColor);
+        wii::gx::GXSetTevColor(1, Lunatic->Misc.marioFullColor);
         return;
     }
 
@@ -6884,6 +6884,7 @@ namespace mod {
         patchMarioDamage();
         exceptionPatch();
         romfontExpand();
+        item_data::itemDataTable[65].iconId = 0x1b6;
         wii::os::OSReport(MOD_VERSION ": all modules successfully loaded.\n");
     }
 }

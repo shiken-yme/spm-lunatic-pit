@@ -16,23 +16,15 @@
 #define EVT_DEFINE_USER_FUNC(name) \
     s32 name(spm::evtmgr::EvtEntry * evt, bool isFirstCall)
 
-#ifdef DECOMP
-    #define EVT_DECLARE(name) \
-        extern const spm::evtmgr::EvtScriptCode name[];
-#else
-    #define EVT_DECLARE(name) \
-        extern spm::evtmgr::EvtScriptCode name[];
-#endif
+#define EVT_DECLARE(name) \
+    extern spm::evtmgr::EvtScriptCode name[];
 
-#ifdef DECOMP
-    #define EVT_BEGIN(name) \
-        const spm::evtmgr::EvtScriptCode name[] = {
-#else
-    #define EVT_BEGIN(name) \
-        spm::evtmgr::EvtScriptCode name[] = {
-#endif
-#define EVT_BEGIN_EDITABLE(name) \
-    s32 name[] = {
+#define EVT_DECLARE_CONST(name) \
+    extern const spm::evtmgr::EvtScriptCode name[];
+
+#define EVT_BEGIN(name) \
+    spm::evtmgr::EvtScriptCode name[] = {
+
 #define EVT_END() \
     0x1 };
 

@@ -186,43 +186,43 @@ namespace mod::yme
         gxsub::gxsubInit_Cam(camdrv::camGetPtr(camdrv::CAM_ID_3D));
         a = {start.x, end.y, end.z};
         b = {end.x, end.y, end.z};
-        gxsub::gxsubDrawLine(&a, &b, 10, &color);
+        gxsub::gxsubDrawLine(&a, &b, 10, color);
         a = {start.x, start.y, end.z};
         b = {start.x, end.y, end.z};
-        gxsub::gxsubDrawLine(&a, &b, 10, &color);
+        gxsub::gxsubDrawLine(&a, &b, 10, color);
         a = {end.x, start.y, end.z};
         b = {start.x, start.y, end.z};
-        gxsub::gxsubDrawLine(&a, &b, 10, &color);
+        gxsub::gxsubDrawLine(&a, &b, 10, color);
         a = {end.x, end.y, end.z};
         b = {end.x, start.y, end.z};
-        gxsub::gxsubDrawLine(&a, &b, 10, &color);
+        gxsub::gxsubDrawLine(&a, &b, 10, color);
         a = {start.x, end.y, start.z};
         b = {end.x, end.y, start.z};
-        gxsub::gxsubDrawLine(&a, &b, 10, &color);
+        gxsub::gxsubDrawLine(&a, &b, 10, color);
         a = {start.x, start.y, start.z};
         b = {start.x, end.y, start.z};
-        gxsub::gxsubDrawLine(&a, &b, 10, &color);
+        gxsub::gxsubDrawLine(&a, &b, 10, color);
         a = {end.x, start.y, start.z};
         b = {start.x, start.y, start.z};
-        gxsub::gxsubDrawLine(&a, &b, 10, &color);
+        gxsub::gxsubDrawLine(&a, &b, 10, color);
         a = {end.x, end.y, start.z};
         b = {end.x, start.y, start.z};
-        gxsub::gxsubDrawLine(&a, &b, 10, &color);
+        gxsub::gxsubDrawLine(&a, &b, 10, color);
         a = {end.x, end.y, start.z};
         b = {end.x, start.y, start.z};
-        gxsub::gxsubDrawLine(&a, &b, 10, &color);
+        gxsub::gxsubDrawLine(&a, &b, 10, color);
         a = {end.x, end.y, start.z};
         b = {end.x, end.y, end.z};
-        gxsub::gxsubDrawLine(&a, &b, 10, &color);
+        gxsub::gxsubDrawLine(&a, &b, 10, color);
         a = {start.x, end.y, start.z};
         b = {start.x, end.y, end.z};
-        gxsub::gxsubDrawLine(&a, &b, 10, &color);
+        gxsub::gxsubDrawLine(&a, &b, 10, color);
         a = {end.x, start.y, start.z};
         b = {end.x, start.y, end.z};
-        gxsub::gxsubDrawLine(&a, &b, 10, &color);
+        gxsub::gxsubDrawLine(&a, &b, 10, color);
         a = {start.x, start.y, start.z};
         b = {start.x, start.y, end.z};
-        gxsub::gxsubDrawLine(&a, &b, 10, &color);
+        gxsub::gxsubDrawLine(&a, &b, 10, color);
         return;
     }
 
@@ -238,7 +238,7 @@ namespace mod::yme
             const char *msg = buffer;
             fontmgr::FontDrawStart();
             fontmgr::FontDrawEdge();
-            fontmgr::FontDrawColor(&funnyColor);
+            fontmgr::FontDrawColor(funnyColor);
             fontmgr::FontDrawScale(scale);
             fontmgr::FontDrawNoiseOff();
             fontmgr::FontDrawRainbowColorOff();
@@ -260,7 +260,7 @@ namespace mod::yme
                 const char *msg2 = buf2;
                 fontmgr::FontDrawStart();
                 fontmgr::FontDrawEdge();
-                fontmgr::FontDrawColor(&funnyColor);
+                fontmgr::FontDrawColor(funnyColor);
                 fontmgr::FontDrawScale(scale);
                 fontmgr::FontDrawNoiseOff();
                 fontmgr::FontDrawRainbowColorOff();
@@ -274,7 +274,7 @@ namespace mod::yme
                 const char *msg3 = buf3;
                 fontmgr::FontDrawStart();
                 fontmgr::FontDrawEdge();
-                fontmgr::FontDrawColor(&funnyColor);
+                fontmgr::FontDrawColor(funnyColor);
                 fontmgr::FontDrawScale(scale);
                 fontmgr::FontDrawNoiseOff();
                 fontmgr::FontDrawRainbowColorOff();
@@ -308,7 +308,7 @@ namespace mod::yme
             const char *msg = buffer;
             fontmgr::FontDrawStart();
             fontmgr::FontDrawEdge();
-            fontmgr::FontDrawColor(&funnyColor);
+            fontmgr::FontDrawColor(funnyColor);
             fontmgr::FontDrawScale(scale);
             fontmgr::FontDrawNoiseOff();
             fontmgr::FontDrawRainbowColorOff();
@@ -328,7 +328,7 @@ namespace mod::yme
             const char *msg = buffer;
             fontmgr::FontDrawStart();
             fontmgr::FontDrawEdge();
-            fontmgr::FontDrawColor(&funnyColor);
+            fontmgr::FontDrawColor(funnyColor);
             fontmgr::FontDrawScale(scale);
             fontmgr::FontDrawNoiseOff();
             fontmgr::FontDrawRainbowColorOff();
@@ -359,29 +359,29 @@ namespace mod::yme
             {
                 if (mapGrpMode)
                 {
-                    mapdrv::mapGrpSetColor(name, &highlightInactive);
+                    mapdrv::mapGrpSetColor(name, highlightInactive);
                 }
                 else
-                    mapdrv::mapObjSetColor(name, &highlightInactive);
+                    mapdrv::mapObjSetColor(name, highlightInactive);
             }
             else
             {
                 if (mapGrpMode)
                 {
-                    mapdrv::mapGrpSetColor(name, &highlight);
+                    mapdrv::mapGrpSetColor(name, highlight);
                 }
                 else
-                    mapdrv::mapObjSetColor(name, &highlight);
+                    mapdrv::mapObjSetColor(name, highlight);
             }
         }
         else if (mode == 1) // Clear highlight
         {
             if (mapGrpMode)
             {
-                mapdrv::mapGrpSetColor(name, &clearHighlight);
+                mapdrv::mapGrpSetColor(name, clearHighlight);
             }
             else
-                mapdrv::mapObjSetColor(name, &clearHighlight);
+                mapdrv::mapObjSetColor(name, clearHighlight);
         }
         return;
     }

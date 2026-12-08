@@ -21,7 +21,6 @@
 #include <spm/eff/eff_spm_levelup.h>
 #include <spm/eff/eff_spm_spindash.h>
 #include <spm/eff_sub.h>
-#include <spm/effdrv.h>
 #include <spm/evt_case.h>
 #include <spm/evt_door.h>
 #include <spm/evt_item.h>

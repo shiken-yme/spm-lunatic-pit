@@ -619,7 +619,7 @@ namespace mod {
             }
         }
         color = {red, green, blue, alpha};
-        mapdrv::mapSetColor(&color);
+        mapdrv::mapSetColor(color);
         return 0;
     }
 
@@ -645,7 +645,7 @@ namespace mod {
                 alpha = -(alpha - Disorders[id - 1].mainCol.a);
             }
             wii::gx::GXColor color = {(u8)red, (u8)green, (u8)blue, (u8)alpha};
-            mapdrv::mapSetColor(&color);
+            mapdrv::mapSetColor(color);
             Lunatic->Luna.DW.intplProgress += 1;
             // DisorderDraw will attempt to draw after this interpolation ends & before ClearDisorderSub, so we set disorder to null directly beforehand
             if (Lunatic->Luna.DW.intplProgress == 99)

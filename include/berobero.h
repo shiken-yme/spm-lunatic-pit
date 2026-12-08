@@ -1,6 +1,5 @@
 #pragma once
 #include <common.h>
-#include <spm/effdrv.h>
 #include <spm/evt_door.h>
 #include <spm/evtmgr.h>
 #include <spm/evtmgr_cmd.h>

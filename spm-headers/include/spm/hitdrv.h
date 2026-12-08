@@ -6,14 +6,19 @@
 
 #include <common.h>
 #include <spm/mapdrv.h>
-#include <spm/mobjdrv.h>
 #include <wii/mtx.h>
+
+CPP_WRAPPER(spm::mobjdrv)
+
+struct _MobjEntry;
+
+CPP_WRAPPER_END()
 
 CPP_WRAPPER(spm::hitdrv)
 
 USING(spm::mapdrv::MapObj)
 USING(spm::mapdrv::MapFileJoint)
-USING(spm::mobjdrv::MobjEntry)
+USING(spm::mobjdrv::_MobjEntry)
 USING(wii::mtx::Vec3)
 USING(wii::mtx::Mtx34)
 
@@ -43,7 +48,7 @@ typedef struct _HitObj
 /* 0x0FC */ f32 unkDistance;
 /* 0x100 */ union
             {
-                MobjEntry * mobj;
+                _MobjEntry * mobj;
                 MapObj * mapObj;
             } owner;
 /* 0x104 */ struct _HitObj * parent;
@@ -52,6 +57,21 @@ typedef struct _HitObj
 /* 0x110 */ u8 unknown_0x110[0x114 - 0x110];
 } HitObj;
 SIZE_ASSERT(HitObj, 0x114)
+
+typedef struct
+{
+/* 0x00 */ u32 singleSided;
+/* 0x04 */ u32 user0; // from ttyd, unknown purpose
+/* 0x08 */ u32 user1; // ^
+/* 0x0C */ Vec3 targetPos;
+/* 0x18 */ Vec3 targetDir;
+/* 0x24 */ Vec3 hitPos;
+/* 0x30 */ Vec3 hitNormal;
+/* 0x3C */ f32 targetDistance;
+/* 0x40 */ void * userWork;
+/* 0x44 */ HitObj * unkHitObj;
+} HitCheckQuery;
+SIZE_ASSERT(HitCheckQuery, 0x48)
 
 /*
     Stub

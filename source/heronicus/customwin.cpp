@@ -978,7 +978,7 @@ namespace mod::customwin {
             top = CWColorOverrideRecalcAlpha(&colorize->Colors[currentDef].colorTop, pausewin);
             bottom = CWColorOverrideRecalcAlpha(&colorize->Colors[currentDef].colorBottom, pausewin);
             gxsub::gxsubInit_Colour();
-            gxsub::gxsubDrawQuadGradient(posX, posY, scaleX, scaleY, &top, &bottom);
+            gxsub::gxsubDrawQuadGradient(posX, posY, scaleX, scaleY, top, bottom);
         } else // Interpolate between current and next color defs
         {
             u8 r = (u8)system::intplGetValue(system::IntplMode::INTPL_MODE_LINEAR, (f32)colorize->Colors[currentDef].colorTop.r, (f32)colorize->Colors[nextDef].colorTop.r, timer, colorize->Colors[currentDef].transitionTime);
@@ -994,7 +994,7 @@ namespace mod::customwin {
             bottom = {r, g, b, a};
             bottom = CWColorOverrideRecalcAlpha(&bottom, pausewin);
             gxsub::gxsubInit_Colour();
-            gxsub::gxsubDrawQuadGradient(posX, posY, scaleX, scaleY, &top, &bottom);
+            gxsub::gxsubDrawQuadGradient(posX, posY, scaleX, scaleY, top, bottom);
         }
         // CWDEBUG_OSREPORT_FMT("CustomWin::CWColorOverrideAnimateAction: Timer is %d.\n", timer);
 
@@ -1045,7 +1045,7 @@ namespace mod::customwin {
         txtCol.a = win->rgba.a;
         iconCol.a = win->rgba.a;
 
-        wii::gx::GXSetFog(0, 0, 0, 0, 0, &fogCol);
+        wii::gx::GXSetFog(0, 0, 0, 0, 0, fogCol);
         wii::gx::GXGetScissor(&sciX, &sciY, &sciW, &sciH);
         wii::gx::GXSetScissor(win->pos.x + 304, 274 - win->pos.y, win->scale.x, win->scale.y - 50);
 
@@ -1059,9 +1059,9 @@ namespace mod::customwin {
                 wii::mtx::PSMTXConcat(mtxPos, mtxScale, mtxPos);
                 // Draw listing icon
                 if (Descs[i].iconId != -1) {
-                    icondrv::iconDispGxCol(mtxPos, 0x10, Descs[i].iconId, &iconCol);
+                    icondrv::iconDispGxCol(mtxPos, 0x10, Descs[i].iconId, iconCol);
                 } else if (Descs[i].itemId > 0)
-                    icondrv::iconDispGxCol(mtxPos, 0x10, item_data::itemDataTable[Descs[i].itemId].iconId, &iconCol);
+                    icondrv::iconDispGxCol(mtxPos, 0x10, item_data::itemDataTable[Descs[i].itemId].iconId, iconCol);
                 // Draw listing name
                 wii::mtx::PSMTXTrans(mtxPos, win->pos.x + 60, select->scrollProgress - ((25.0 * i) - (win->pos.y - 32)), 0.0);
                 const char * name = msgdrv::msgSearch(item_data::itemDataTable[CW->itemTable[i]].nameMsg);
@@ -1075,9 +1075,9 @@ namespace mod::customwin {
                 fontmgr::FontDrawStart();
                 // Check if custom color is specified; if not, use default
                 if (Descs[i].nameColor.r == 0 && Descs[i].nameColor.g == 0 && Descs[i].nameColor.b == 0 && Descs[i].nameColor.a == 0) {
-                    fontmgr::FontDrawColor(&txtCol);
+                    fontmgr::FontDrawColor(txtCol);
                 } else
-                    fontmgr::FontDrawColor(&Descs[i].nameColor);
+                    fontmgr::FontDrawColor(Descs[i].nameColor);
                 fontmgr::FontDrawMessageMtx(mtxPos, name);
                 // If shop, draw listing price
                 if (CW->type == CWSELECT_SHOP) {
@@ -1092,7 +1092,7 @@ namespace mod::customwin {
                     wii::mtx::PSMTXTrans(mtxPos, (win->pos.x + win->scale.x - 10.0 - msgW), select->scrollProgress - ((25.0 * i) - (win->pos.y - 32)), 0.0);
                     wii::mtx::PSMTXConcat(mtxPos, mtxScale, mtxPos);
                     fontmgr::FontDrawStart();
-                    fontmgr::FontDrawColor(&txtCol);
+                    fontmgr::FontDrawColor(txtCol);
                     fontmgr::FontDrawMessageMtx(mtxPos, cost);
                 }
             }
@@ -1110,7 +1110,7 @@ namespace mod::customwin {
         wii::mtx::PSMTXTrans(mtxPos, (win->scale.x - msgW) * 0.5 + win->pos.x, win->pos.y + 14, 0.0);
         wii::mtx::PSMTXConcat(mtxPos, mtxScale, mtxPos);
         fontmgr::FontDrawStart_alpha(CWColorOverrideRecalcAlpha(&hdrTxtCol, pausewin).a);
-        fontmgr::FontDrawColor(&hdrTxtCol);
+        fontmgr::FontDrawColor(hdrTxtCol);
         fontmgr::FontDrawMessageMtx(mtxPos, title);
         // Figure out which icon to draw at top-right, if any
         // Assert default shop icon as spinning coin
@@ -1138,14 +1138,14 @@ namespace mod::customwin {
                 wii::mtx::PSMTXConcat(mtxPos, mtxRot, mtxPos);
                 wii::mtx::PSMTXConcat(mtxPos, mtxAnim, mtxPos);
                 wii::mtx::PSMTXConcat(mtxPos, mtxScale, mtxPos);
-                icondrv::iconDispGxCol(mtxPos, 0x4010, icondrv::ICON_POINTING_ARROW, &iconCol);
+                icondrv::iconDispGxCol(mtxPos, 0x4010, icondrv::ICON_POINTING_ARROW, iconCol);
             }
             if ((u32)select->scrollIdx != (CW->num - 8)) {
                 wii::mtx::PSMTXTrans(mtxPos, (win->scale.x * 0.5) + win->pos.x, (win->pos.y - win->scale.y), 0.0);
                 wii::mtx::PSMTXScale(mtxScale, 0.6, 0.6, 0.6);
                 wii::mtx::PSMTXConcat(mtxPos, mtxAnim, mtxPos);
                 wii::mtx::PSMTXConcat(mtxPos, mtxScale, mtxPos);
-                icondrv::iconDispGxCol(mtxPos, 0x4010, icondrv::ICON_POINTING_ARROW, &iconCol);
+                icondrv::iconDispGxCol(mtxPos, 0x4010, icondrv::ICON_POINTING_ARROW, iconCol);
             }
         }
         // Draw left/right arrows if we have pages
@@ -1157,14 +1157,14 @@ namespace mod::customwin {
             wii::mtx::PSMTXConcat(mtxPos, mtxRot, mtxPos);
             wii::mtx::PSMTXConcat(mtxPos, mtxAnim, mtxPos);
             wii::mtx::PSMTXConcat(mtxPos, mtxScale, mtxPos);
-            icondrv::iconDispGxCol(mtxPos, 0x4010, icondrv::ICON_POINTING_ARROW, &iconCol);
+            icondrv::iconDispGxCol(mtxPos, 0x4010, icondrv::ICON_POINTING_ARROW, iconCol);
             wii::mtx::PSMTXTrans(mtxPos, (win->scale.x * 0.5) + win->pos.x + 120.0, win->pos.y, 0.0);
             wii::mtx::PSMTXRotRad((PI / 2), mtxRot, 'z');
             wii::mtx::PSMTXScale(mtxScale, 0.6, 0.6, 0.6);
             wii::mtx::PSMTXConcat(mtxPos, mtxRot, mtxPos);
             wii::mtx::PSMTXConcat(mtxPos, mtxAnim, mtxPos);
             wii::mtx::PSMTXConcat(mtxPos, mtxScale, mtxPos);
-            icondrv::iconDispGxCol(mtxPos, 0x4010, icondrv::ICON_POINTING_ARROW, &iconCol);
+            icondrv::iconDispGxCol(mtxPos, 0x4010, icondrv::ICON_POINTING_ARROW, iconCol);
         }
         // Draw cursor
         wii::mtx::Vec3 cursorPos = {select->pos.x, select->pos.y, 1.0};
@@ -1212,7 +1212,7 @@ namespace mod::customwin {
         wii::mtx::PSMTXConcat(mtxTrans, mtxScale, mtxTrans);
         fontmgr::FontDrawStart_alpha(CWColorOverrideRecalcAlpha(&col, pausewin).a);
         fontmgr::FontDrawStart();
-        fontmgr::FontDrawColor(&col);
+        fontmgr::FontDrawColor(col);
         fontmgr::FontDrawMessageMtx(mtxTrans, msg);
         return;
     }
@@ -1251,31 +1251,31 @@ namespace mod::customwin {
                     wii::gx::GXColor top = CWColorOverrideRecalcAlpha(&GlobalCW->Select[id]->Colorize.Colors->colorTop, pause);
                     wii::gx::GXColor bottom = CWColorOverrideRecalcAlpha(&GlobalCW->Select[id]->Colorize.Colors->colorBottom, pause);
                     gxsub::gxsubInit_Colour();
-                    gxsub::gxsubDrawQuadGradient(entry->pos.x, entry->pos.y, entry->scale.x, entry->scale.y, &top, &bottom);
+                    gxsub::gxsubDrawQuadGradient(entry->pos.x, entry->pos.y, entry->scale.x, entry->scale.y, top, bottom);
                 } else // Interpolate between the current & next color defs OR stay the same
                 {
                     CWColorOverrideAnimateAction(entry->pos.x, entry->pos.y, entry->scale.x, entry->scale.y, pause, id);
                 }
             } else // Draws a normal white box
-                windowdrv::windowDispGX2_Waku_col(mtx, 0, &selectCol, entry->pos.x, entry->pos.y, entry->scale.x, entry->scale.y, 0);
+                windowdrv::windowDispGX2_Waku_col(mtx, 0, selectCol, entry->pos.x, entry->pos.y, entry->scale.x, entry->scale.y, 0);
         } else // Draws a normal white box
-            windowdrv::windowDispGX2_Waku_col(mtx, 0, &selectCol, entry->pos.x, entry->pos.y, entry->scale.x, entry->scale.y, 0);
+            windowdrv::windowDispGX2_Waku_col(mtx, 0, selectCol, entry->pos.x, entry->pos.y, entry->scale.x, entry->scale.y, 0);
         gxsub::gxsubInit();
-        gxsub::gxsubDrawLineSquare(entry->pos.x, entry->pos.y, (entry->scale.x * entry->scalarScale), (entry->scale.y * entry->scalarScale), 0x10, &black);
+        gxsub::gxsubDrawLineSquare(entry->pos.x, entry->pos.y, (entry->scale.x * entry->scalarScale), (entry->scale.y * entry->scalarScale), 0x10, black);
         switch (entry->desc->type) {
         case 1:
             hdrPosX = entry->pos.x + (entry->scale.x - 150) / 2;
             hdrPosY = entry->pos.y + 14;
-            windowdrv::windowDispGX2_Waku_col(mtx, 0, &blue, hdrPosX, hdrPosY, 150, 28, 0);
+            windowdrv::windowDispGX2_Waku_col(mtx, 0, blue, hdrPosX, hdrPosY, 150, 28, 0);
             gxsub::gxsubInit();
-            gxsub::gxsubDrawLineSquare(hdrPosX, hdrPosY, (150 * entry->scalarScale), (28 * entry->scalarScale), 0x10, &black);
+            gxsub::gxsubDrawLineSquare(hdrPosX, hdrPosY, (150 * entry->scalarScale), (28 * entry->scalarScale), 0x10, black);
             break;
         case 2:
             hdrPosX = entry->pos.x + (entry->scale.x - 200) / 2;
             hdrPosY = entry->pos.y + 14;
-            windowdrv::windowDispGX2_Waku_col(mtx, 0, &blue, hdrPosX, hdrPosY, 200, 28, 0);
+            windowdrv::windowDispGX2_Waku_col(mtx, 0, blue, hdrPosX, hdrPosY, 200, 28, 0);
             gxsub::gxsubInit();
-            gxsub::gxsubDrawLineSquare(hdrPosX, hdrPosY, (200 * entry->scalarScale), (28 * entry->scalarScale), 0x10, &black);
+            gxsub::gxsubDrawLineSquare(hdrPosX, hdrPosY, (200 * entry->scalarScale), (28 * entry->scalarScale), 0x10, black);
             break;
         }
         // CWDEBUG_OSREPORT_FMT("CustomWin::CWWinMgrDisp: WinmgrEntry scale fields are... x = %d, y = %d, scalar = %.5f\n", entry->scale.x, entry->scale.y, entry->scalarScale);
@@ -1298,17 +1298,17 @@ namespace mod::customwin {
                                                                  wii::gx::GXColor top = CWColorOverrideRecalcAlpha(&GlobalCW->Select[id]->Colorize.Colors->colorTop, entry);
                                                                  wii::gx::GXColor bottom = CWColorOverrideRecalcAlpha(&GlobalCW->Select[id]->Colorize.Colors->colorBottom, entry);
                                                                  gxsub::gxsubInit_Colour();
-                                                                 gxsub::gxsubDrawQuadGradient(entry->pos.x, entry->pos.y, entry->width, entry->height, &top, &bottom);
+                                                                 gxsub::gxsubDrawQuadGradient(entry->pos.x, entry->pos.y, entry->width, entry->height, top, bottom);
                                                              } else {
                                                                  CWColorOverrideAnimateAction(entry->pos.x, entry->pos.y, entry->width, entry->height, entry, id);
                                                              }
                                                          } else {
                                                              gxsub::gxsubInit();
                                                              white = CWColorOverrideRecalcAlpha(&white, entry);
-                                                             gxsub::gxsubDrawQuad(entry->pos.x, entry->pos.y, entry->width, entry->height, &white);
+                                                             gxsub::gxsubDrawQuad(entry->pos.x, entry->pos.y, entry->width, entry->height, white);
                                                          }
                                                          gxsub::gxsubInit();
-                                                         gxsub::gxsubDrawLineSquare(entry->pos.x, entry->pos.y, entry->width, entry->height, 0x10, &black);
+                                                         gxsub::gxsubDrawLineSquare(entry->pos.x, entry->pos.y, entry->width, entry->height, 0x10, black);
                                                      }
                                                      pausewinMsgBoxDisp(entry);
                                                  });
@@ -1775,7 +1775,7 @@ namespace mod::customwin {
             windowdrv::windowdrv_anim_time -= 10.0f;
         windowdrv::func_80038b08();
         wii::gx::GXColor col = {255, 255, 255, alpha};
-        wii::gx::GXSetTevColor(1, &col);
+        wii::gx::GXSetTevColor(1, col);
         wii::gx::GXSetNumTevStages(4);
         wii::gx::GXSetTevOrder(0, 0, 0, 255);
         wii::gx::GXSetTevColorOp(0, 0, 0, 0, 1, 0);

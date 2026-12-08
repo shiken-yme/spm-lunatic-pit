@@ -58,25 +58,25 @@ namespace mod {
     static wii::gx::GXColor textColour{0xff, 0xff, 0xff, 0xff};
 
     static void drawTitle(f32 scale) {
-        spm::romfont::romFontPrintGX(TEXT_LEFT, TITLE_Y, scale, &titleColour,
+        spm::romfont::romFontPrintGX(TEXT_LEFT, TITLE_Y, scale, titleColour,
                                      "Oops! The game crashed...      " MOD_VERSION " on %s Revision %d",
                                      getGameRegion(), getGameRevision());
         if (msl::string::strstr(spm::spmario::gp->mapName, "dan") != nullptr) {
             u8 floor = (lpGetFloorNum() - 1);
             FloorData * Data = &Lunatic->Floor[floor];
             if (floor % 10 != 9)
-                spm::romfont::romFontPrintGX(TEXT_LEFT, TITLE_Y - LINE_HEIGHT, scale, &titleColour,
+                spm::romfont::romFontPrintGX(TEXT_LEFT, TITLE_Y - LINE_HEIGHT, scale, titleColour,
                                              "Floor %d (%dT) - %dx %s, %dx %s, %dx %s, %dx %s", floor + 1, Data->enemyTypes, Data->Enemies[0].num, npcGetNameFromTribeId(Data->Enemies[0].name - 1),
                                              Data->Enemies[1].num, npcGetNameFromTribeId(Data->Enemies[1].name - 1),
                                              Data->Enemies[2].num, npcGetNameFromTribeId(Data->Enemies[2].name - 1),
                                              Data->Enemies[3].num, npcGetNameFromTribeId(Data->Enemies[3].name - 1));
             else
-                spm::romfont::romFontPrintGX(TEXT_LEFT, TITLE_Y - LINE_HEIGHT, scale, &titleColour,
+                spm::romfont::romFontPrintGX(TEXT_LEFT, TITLE_Y - LINE_HEIGHT, scale, titleColour,
                                              "Floor %d - %s Chest - %s/%s", floor + 1, RFCRarityNames[Lunatic->RFC.chestRarity], restFloorNpcNames[swdrv::swByteGet(1623)], restFloorNpcNames[swdrv::swByteGet(1624)]);
         } else
-            spm::romfont::romFontPrintGX(TEXT_LEFT, TITLE_Y - LINE_HEIGHT, scale, &titleColour,
+            spm::romfont::romFontPrintGX(TEXT_LEFT, TITLE_Y - LINE_HEIGHT, scale, titleColour,
                                          "Crash occurred in gp \"%s\" - seq_mapchange_wp \"%s\"", spmario::gp->mapName, seq_mapchange::seq_mapchange_wp->mapName);
-        spm::romfont::romFontPrintGX(TEXT_LEFT, TITLE_Y - (LINE_HEIGHT * 2), scale, &titleColour,
+        spm::romfont::romFontPrintGX(TEXT_LEFT, TITLE_Y - (LINE_HEIGHT * 2), scale, titleColour,
                                      "Show this crash to Yme in Flipside Tower mod-discussion! discord.gg/ndrxwcyCum");
     }
 
@@ -97,7 +97,7 @@ namespace mod {
 
             // Draw line if on screen
             if ((y >= TEXT_BOTTOM) && (y <= TEXT_TOP))
-                spm::romfont::romFontPrintGX(x, y, scale, &textColour, p);
+                spm::romfont::romFontPrintGX(x, y, scale, textColour, p);
 
             // Move to next line
             y -= LINE_HEIGHT;

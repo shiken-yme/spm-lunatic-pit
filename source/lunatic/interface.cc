@@ -118,7 +118,7 @@ namespace mod {
         else
             fontmgr::FontDrawStart();
         fontmgr::FontDrawEdge();
-        fontmgr::FontDrawColor(&color);
+        fontmgr::FontDrawColor(color);
         fontmgr::FontDrawScale(scale);
         fontmgr::FontDrawNoiseOff();
         if (rainbow)
@@ -177,7 +177,7 @@ namespace mod {
                     wii::mtx::PSMTXConcat(mtxPos, mtxScale, mtxPos);
                     wii::mtx::PSMTXConcat(mtxPos, mtxRot, mtxPos);
                     wii::gx::GXColor col = {255, 255, 255, Lunatic->Voucher.Work[i]->iconAlpha};
-                    icondrv::iconDispGxCol(mtxPos, 0x10, TPLPATCH_ICON(Lunatic->Voucher.Work[i]->iconId), &col);
+                    icondrv::iconDispGxCol(mtxPos, 0x10, TPLPATCH_ICON(Lunatic->Voucher.Work[i]->iconId), col);
                     y -= 44.0f;
                 }
             }
@@ -194,7 +194,7 @@ namespace mod {
         wii::mtx::PSMTXScale(mtxScale, 0.8f, 0.8f, 0.8f);
         wii::mtx::PSMTXConcat(mtxPos, mtxScale, mtxPos);
         wii::gx::GXColor col = {255, 255, 255, 255};
-        icondrv::iconDispGxCol(mtxPos, 0x10, TPLPATCH_ICON(ICON_CHEST_KEY), &col);
+        icondrv::iconDispGxCol(mtxPos, 0x10, TPLPATCH_ICON(ICON_CHEST_KEY), col);
         char buffer[4];
         msl::stdio::sprintf(buffer, "%d", Lunatic->RFC.chestKeysOwned);
         const char * msg = buffer;

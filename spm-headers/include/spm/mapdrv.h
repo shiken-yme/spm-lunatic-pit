@@ -438,7 +438,7 @@ UNKNOWN_FUNCTION(mapSetMaterialFog)
 UNKNOWN_FUNCTION(mapSetMaterialFogMapObj)
 UNKNOWN_FUNCTION(mapSetTextureMatrix)
 UNKNOWN_FUNCTION(mapSetMaterial)
-void mapSetPaperAmbColor(GXColor * colour);
+void mapSetPaperAmbColor(GXColor colour);
 UNKNOWN_FUNCTION(mapResetPaperAmbColor)
 UNKNOWN_FUNCTION(mapSetMaterialLight)
 UNKNOWN_FUNCTION(mapSetPolygon)
@@ -520,7 +520,7 @@ UNKNOWN_FUNCTION(func_80090270)
 /*
     Sets the fog parameters for a map group
 */
-void mapSetFog(s32 groupId, s32 type, GXColor * colour, f32 startZ, s32 endZ);
+void mapSetFog(s32 groupId, s32 type, GXColor colour, f32 startZ, s32 endZ);
 
 /*
     Enables/disables fog
@@ -531,8 +531,8 @@ void mapFogOff();
 /*
     Sets/gets a blend colour of the active group's first map entry
 */
-void mapSetBlend(GXColor * colour);
-void mapSetBlend2(GXColor * colour);
+void mapSetBlend(GXColor colour);
+void mapSetBlend2(GXColor colour);
 void mapGetBlend(GXColor * colour);
 void mapGetBlend2(GXColor * colour);
 
@@ -545,14 +545,14 @@ void mapBlendOff2();
 /*
     Sets the colour of the active group's first map entry
 */
-void mapSetColor(GXColor * colour);
+void mapSetColor(GXColor colour);
 
 /*
     Sets the colour of a MapObj (and its children)
 */
-void mapObjSetColor(const char * name, GXColor * colour);
-DECOMP_STATIC(void mapdrv_setColor(MapObj * obj, GXColor * colour, bool allowSiblings))
-void mapGrpSetColor(const char * name, GXColor * colour);
+void mapObjSetColor(const char * name, GXColor colour);
+DECOMP_STATIC(void mapdrv_setColor(MapObj * obj, GXColor colour, bool allowSiblings))
+void mapGrpSetColor(const char * name, GXColor colour);
 
 UNKNOWN_FUNCTION(spline_maketable)
 UNKNOWN_FUNCTION(spline_getvalue)

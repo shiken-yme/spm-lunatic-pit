@@ -68,7 +68,7 @@ namespace mod::savepatch {
 
     s32 (*loadMainReal)();
 
-    void loadwinRenderArrow(Mtx34 mtxAnim, Mtx34 mtxPos, Mtx34 mtxScale, Mtx34 mtxRot, GXColor * col, f32 deeznutshagoteem) {
+    void loadwinRenderArrow(Mtx34 mtxAnim, Mtx34 mtxPos, Mtx34 mtxScale, Mtx34 mtxRot, GXColor col, f32 deeznutshagoteem) {
         PSMTXTrans(mtxPos, 360.0f * deeznutshagoteem * -1.0f, 0.0f, 0.0f);
         PSMTXRotRad((PI / 2) * deeznutshagoteem, mtxRot, 'z');
         PSMTXScale(mtxScale, 0.8f, 0.8f, 0.8f);
@@ -84,8 +84,8 @@ namespace mod::savepatch {
         GXColor col = {255, 255, 255, 255};
         Mtx34 mtxAnim, mtxPos, mtxScale, mtxRot;
         PSMTXTrans(mtxAnim, 0.0f, select_disp_arrow_move[gp->frameCounter % 20], 0.0f);
-        loadwinRenderArrow(mtxAnim, mtxPos, mtxScale, mtxRot, &col, -1.0f);
-        loadwinRenderArrow(mtxAnim, mtxPos, mtxScale, mtxRot, &col, 1.0f);
+        loadwinRenderArrow(mtxAnim, mtxPos, mtxScale, mtxRot, col, -1.0f);
+        loadwinRenderArrow(mtxAnim, mtxPos, mtxScale, mtxRot, col, 1.0f);
         return;
     }
 

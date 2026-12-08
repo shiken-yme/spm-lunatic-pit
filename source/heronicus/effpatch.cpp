@@ -12,6 +12,8 @@ namespace mod::effpatch
 {
     using namespace spm;
 
+    wii::gx::GXColor placeholder_col = {0, 0, 0, 0};
+
     EffPatchColorMask effpatchColorMaskEntries[EFFPATCH_COLOR_MASK_ENTRY_MAX];
 
     EffPatchColorMask *effpatchColorMaskEntry(effdrv::EffEntry *eff, wii::gx::GXColor col1, wii::gx::GXColor col2, EffpatchColorMaskUpdateFunc *updateFunc)
@@ -87,7 +89,7 @@ namespace mod::effpatch
                             {
                                 (effpatchColorMaskEntries[j].updateFunc)(&effpatchColorMaskEntries[j]);
                             }
-                            eff_sub::effSubSetColorOverride(true, &effpatchColorMaskEntries[j].col1, &effpatchColorMaskEntries[j].col2);
+                            eff_sub::effSubSetColorOverride(true, effpatchColorMaskEntries[j].col1, effpatchColorMaskEntries[j].col2);
                             break;
                         }
                     }
@@ -154,7 +156,7 @@ namespace mod::effpatch
                 {
                     wii::gx::GXSetScissor(0, 0, 608, 480);
                 }
-                eff_sub::effSubSetColorOverride(false, nullptr, nullptr);
+                eff_sub::effSubSetColorOverride(false, placeholder_col, placeholder_col);
             }
             n += 4;
             i += 1;
@@ -182,7 +184,7 @@ namespace mod::effpatch
                                                         {
                                                             effpatchColorMaskEntries[i].updateFunc = nullptr;
                                                         }
-                                                        eff_sub::effSubSetColorOverride(false, nullptr, nullptr);
+                                                        eff_sub::effSubSetColorOverride(false, placeholder_col, placeholder_col);
                                                         break;
                                                     }
                                                 }
@@ -205,7 +207,7 @@ namespace mod::effpatch
                                                             {
                                                                 effpatchColorMaskEntries[i].updateFunc = nullptr;
                                                             }
-                                                            eff_sub::effSubSetColorOverride(false, nullptr, nullptr);
+                                                            eff_sub::effSubSetColorOverride(false, placeholder_col, placeholder_col);
                                                             break;
                                                         }
                                                     }

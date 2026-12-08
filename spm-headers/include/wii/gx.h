@@ -141,7 +141,7 @@ UNKNOWN_FUNCTION(GXInitLightDir)
 UNKNOWN_FUNCTION(GXInitLightColor)
 UNKNOWN_FUNCTION(GXLoadLightObjImm)
 UNKNOWN_FUNCTION(GXSetChanAmbColor)
-void GXSetChanMatColor(s32 channel, const GXColor * colour);
+void GXSetChanMatColor(s32 channel, GXColor colour);
 void GXSetNumChans(u8 num);
 void GXSetChanCtrl(s32 chan, u8 enable, u8 ambsrc, u8 matsrc, u8 litmask, u8 diff_fn, u8 attn_fn);
 UNKNOWN_FUNCTION(GXGetTexBufferSize)
@@ -189,9 +189,9 @@ void GXSetTevColorIn(u8 tevstage, u8 a, u8 b, u8 c, u8 d);
 void GXSetTevAlphaIn(u8 tevstage, u8 a, u8 b, u8 c, u8 d);
 void GXSetTevColorOp(u8 tevstage, u8 tevop, u8 bias, u8 scale, bool clamp, u8 out_reg);
 void GXSetTevAlphaOp(u8 tevstage, u8 tevop, u8 bias, u8 scale, bool clamp, u8 out_reg);
-void GXSetTevColor(s32 id, GXColor * color);
+void GXSetTevColor(s32 id, GXColor color);
 UNKNOWN_FUNCTION(GXSetTevColorS10)
-void GXSetTevKColor(u8 tevstage, const GXColor * col);
+void GXSetTevKColor(u8 tevstage, GXColor col);
 void GXSetTevKColorSel(u8 tevstage, u8 sel);
 void GXSetTevKAlphaSel(u8 tevstage, u8 sel);
 void GXSetTevSwapMode(u8 tevstage, u8 ras_sel, u8 tex_sel);
@@ -200,7 +200,7 @@ void GXSetAlphaCompare(u8 comp0, u8 ref0, u8 aop, u8 comp1, u8 ref1);
 UNKNOWN_FUNCTION(GXSetZTexture)
 void GXSetTevOrder(u8 tevstage, u8 texcoord, u32 texmap, u8 color);
 void GXSetNumTevStages(u8 num);
-void GXSetFog(u8 type, f32 startz, f32 endz, f32 nearz, f32 farz, const GXColor * col);
+void GXSetFog(u8 type, f32 startz, f32 endz, f32 nearz, f32 farz, GXColor col);
 UNKNOWN_FUNCTION(GXSetFogRangeAdj)
 void GXSetBlendMode(u8 type, u8 src_fact, u8 dst_fact, u8 op);
 void GXSetColorUpdate(u8 enable);

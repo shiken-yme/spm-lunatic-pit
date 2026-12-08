@@ -178,11 +178,11 @@ namespace mod {
         (void)isFirstCall;
         // Check whether the key exists anywhere
         if (!dan::danCheckEnemyInMapBbox() && !dan::danCheckKeyInMapBbox() &&
-            !mario_pouch::pouchCheckHaveItem(48) &&
-            !itemdrv::itemCheckForId(48)) {
+            !mario_pouch::pouchCheckHaveItem(ITEM_ID_KEY_DAN_KEY) &&
+            !itemdrv::itemCheckForType(ITEM_ID_KEY_DAN_KEY)) {
             // Spawn the key at Mario's position if not
             mario::MarioWork * mario = mario::marioGetPtr();
-            itemdrv::itemEntry(NULL, 48, 1, mario->position.x, mario->position.y, mario->position.z, NULL, 0);
+            itemdrv::itemEntry(NULL, ITEM_ID_KEY_DAN_KEY, 1, mario->position.x, mario->position.y, mario->position.z, NULL, 0);
             return 2;
         } else
             return 0;

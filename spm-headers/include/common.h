@@ -3,6 +3,15 @@
 // Unknown function declaration
 #define UNKNOWN_FUNCTION(name) void name(void);
 
+// Define flag enum type for bitflags
+#if defined(__clang__)
+    #define FLAG_ENUM [[clang::flag_enum]]
+#elif defined(__GNUC__)
+    #define FLAG_ENUM [[gnu::flag_enum]]
+#else
+    #define FLAG_ENUM
+#endif
+
 // Intellisense doesn't like asm compiler extensions
 #if (defined __INTELLISENSE__) || (defined __CLANGD__) 
     #define asm

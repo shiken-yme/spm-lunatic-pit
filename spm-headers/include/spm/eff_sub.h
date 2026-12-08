@@ -41,6 +41,6 @@ DECOMP_STATIC(EffSubWork * effsub_wp)
 void effSubMain();
 void func_8005c47c(f32 p1, EffdataHeader * p2, s32 p3, Mtx34 p4, u8 p5, s32 p6);
 void effSubDisp(u32 handle, Mtx34 mtx, double time);
-void effSubSetColorOverride(bool enable, GXColor * col1, GXColor * col2);
+void effSubSetColorOverride(bool enable, GXColor col1, GXColor col2);
 
 CPP_WRAPPER_END()

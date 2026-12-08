@@ -269,12 +269,45 @@
 
 // itemdrv.c
 80077660:itemGetWork
+80077668:itemInit
+800776dc:itemReInit
+80077724:itemAnimPoseDisp
+800777a8:itemCollectEffect
+80077c48:itemPausePhysics
+80077c90:itemUnpausePhysics
 80077CD8:itemMain
 80078b3c:itemEntry
+80079338:itemDelete
 800793e4:itemNameToPtr
+80079468:itemPlayLeapSfx
+800795b8:itemFall
+80079814:itemLeap
+80079df4:itemSpawnBlkItem
+8007a2e0:itemLeapSpace
+8007a598:itemGetDisp
 8007a758:itemCollectPouchItem
+8007b5cc:itemCollect
+8007bc2c:itemCheckCollected
 8007bccc:itemTypeNameToId
-8007d8b4:itemCheckForId
+8007be24:itemCheckValidCollision
+8007bee4:itemCheckWall
+8007c3b8:itemCheckFloor
+8007c8ec:itemCheckCeiling
+8007ce34:itemCheckNearbyCeiling
+8007cfc0:itemBlkGiveContainingItem
+8007d1f4:itemCheckCaught
+8007d454:itemCatch
+8007d568:itemCollectFromCatch
+8007d684:itemDropFromCatch
+8007d7c4:itemSetAnim
+8007d868:itemGetGravRotation
+8007d8b4:itemCheckForType
+8007d8fc:itemActivateHappyCoin
+8007dc24:itemCoinRainInit
+8007dd50:itemCoinRainEnd
+8007dd60:itemCoinRainDisp
+8007de50:itemCoinRainMain
+8007e0e4:itemDeleteHappyCoinEff
 // more
 
 // item_data.c

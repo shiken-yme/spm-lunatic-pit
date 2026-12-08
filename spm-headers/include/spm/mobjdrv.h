@@ -5,15 +5,10 @@
 #pragma once
 
 #include <common.h>
+#include <spm/hitdrv.h>
 #include <spm/itemdrv.h>
 #include <spm/mapdrv.h>
 #include <wii/mtx.h>
-
-CPP_WRAPPER(spm::hitdrv)
-
-struct _HitObj;
-
-CPP_WRAPPER_END()
 
 CPP_WRAPPER(spm::mobjdrv)
 

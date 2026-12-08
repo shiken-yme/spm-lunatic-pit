@@ -105,7 +105,7 @@ UNKNOWN_FUNCTION(func_80038fb8)
 /*
     Draws the background for a sign message
 */
-void windowDispGX_Kanban(s32 type, GXColor * colour, f32 x, f32 y, f32 width, f32 height);
+void windowDispGX_Kanban(s32 type, GXColor colour, f32 x, f32 y, f32 width, f32 height);
 
 void windowDispGX_System_LoadTex(f32 p1, f32 p2, f32 p3, f32 p4, f32 p5, u32 texId1, u32 texId2);
 
@@ -125,12 +125,12 @@ void windowDispGX_Message(s32 type, Unk, u8 alpha, f32 x, f32 y, f32 width, f32 
 /*
     Draws the background for an item list
 */
-void windowDispGX_ItemBox(Unk, GXColor * colour, f32 x, f32 y, f32 width, f32 height);
+void windowDispGX_ItemBox(Unk, GXColor colour, f32 x, f32 y, f32 width, f32 height);
 
 /*
     Draws a solid colour rectangle with a black border
 */
-void windowDispGX2_Waku_col(Mtx34 mtx, u32 gxTexMapId, const GXColor * colour, f32 x, f32 y,
+void windowDispGX2_Waku_col(Mtx34 mtx, u32 gxTexMapId, GXColor colour, f32 x, f32 y,
                             f32 width, f32 height, f32 curve);
 
 /*
